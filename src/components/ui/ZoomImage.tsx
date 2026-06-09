@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { MagnifyingGlassPlus, X } from "@phosphor-icons/react";
 
@@ -51,14 +52,15 @@ export default function ZoomImage({
         </span>
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-encre/85 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={alt}
-          onClick={() => setOpen(false)}
-        >
+      {open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-encre/85 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={alt}
+            onClick={() => setOpen(false)}
+          >
           <button
             ref={closeRef}
             type="button"
@@ -80,8 +82,9 @@ export default function ZoomImage({
               className="object-contain"
             />
           </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
