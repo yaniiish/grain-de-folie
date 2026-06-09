@@ -22,11 +22,12 @@ export default function Navbar() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 12));
 
   return (
-    <header
-      className={`sticky top-0 z-50 bg-creme/95 backdrop-blur-md transition-shadow duration-300 ${
-        scrolled ? "shadow-[var(--shadow-nav)]" : ""
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-50 bg-creme/95 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? "shadow-[var(--shadow-nav)]" : ""
+        }`}
+      >
       <nav
         aria-label="Navigation principale"
         className="wrap flex h-16 items-center justify-between md:h-[72px]"
@@ -79,14 +80,16 @@ export default function Navbar() {
         >
           <List size={26} weight="bold" aria-hidden />
         </button>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Menu mobile plein écran */}
+      {/* Menu mobile plein écran. Hors du <header> : le backdrop-blur du header
+          crée un bloc englobant qui piégerait ce position:fixed dans sa barre. */}
       <AnimatePresence>
         {open && (
           <motion.div
             id="menu-mobile"
-            className="fixed inset-0 z-50 flex flex-col bg-creme md:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-creme md:hidden"
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
@@ -135,6 +138,6 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
