@@ -1,0 +1,33 @@
+/* tokens.css — variables de marque « Grain de folie by jef »
+   Source d'autorité : DESIGN.md. Aucune valeur hex ne doit être écrite en dur
+   dans le JSX ; tout passe par ces variables (exposées à Tailwind via @theme). */
+
+:root {
+  /* Palette */
+  --vert: #195847;
+  --terracotta: #c7614a;
+  --creme: #f7f0e3;
+  --encre: #20201c;
+  --blanc: #ffffff;
+  --vert-fonce: #11402f;
+  --terracotta-fonce: #a84f3b;
+
+  /* Crème plus sombre pour les surfaces alternées / bordures discrètes */
+  --creme-ombre: #efe5d2;
+  --encre-60: rgba(32, 32, 28, 0.6);
+  --encre-20: rgba(32, 32, 28, 0.2);
+
+  /* Rayons (procédé « blocs-titres », boutons, cartes, champs) */
+  --radius-bloc: 5px;
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --radius-input: 6px;
+
+  /* Ombres (teintées vers la marque, jamais noir pur) */
+  --shadow-card: 0 4px 16px rgba(32, 32, 28, 0.08);
+  --shadow-card-hover: 0 12px 32px rgba(25, 88, 71, 0.16);
+  --shadow-nav: 0 2px 16px rgba(32, 32, 28, 0.06);
+
+  /* Conteneur */
+  --container: 1200px;
+}

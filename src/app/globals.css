@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* Mappe les tokens de marque vers le thème Tailwind v4.
+   -> permet bg-vert, text-terracotta, font-display, etc. sans hex en dur. */
+@theme inline {
+  --color-vert: var(--vert);
+  --color-terracotta: var(--terracotta);
+  --color-creme: var(--creme);
+  --color-creme-ombre: var(--creme-ombre);
+  --color-encre: var(--encre);
+  --color-blanc: var(--blanc);
+  --color-vert-fonce: var(--vert-fonce);
+  --color-terracotta-fonce: var(--terracotta-fonce);
+
+  --font-display: var(--font-anton);
+  --font-script: var(--font-caveat);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-lora);
+}
+
+/* Conteneur de page partagé (max 1200px, marges responsives). */
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--container);
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* compense la navbar sticky lors des sauts d'ancre */
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--creme);
+    color: var(--encre);
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Focus clavier visible et cohérent (a11y non négociable). */
+  :focus-visible {
+    outline: 2px solid var(--vert);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Titres display : Anton est tout en capitales, interlettrage léger. */
+  .font-display {
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Respecte prefers-reduced-motion au niveau global. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
